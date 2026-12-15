@@ -1,0 +1,44 @@
+{
+  "$id": "https://raw.githubusercontent.com/DICOMPUTE/Toji/main/runtime-conf/providers/schema.json",
+  "title": "Dicompute provider registry manifest",
+  "type": "object",
+  "required": ["schema_version", "updated_at", "providers"],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "providers": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/provider" }
+    }
+  },
+  "definitions": {
+    "provider": {
+      "type": "object",
+      "required": ["provider"],
+      "properties": {
+        "provider": { "type": "string", "minLength": 1 },
+        "base_url": { "type": "string" },
+        "api_key": { "type": "string" },
+        "active": { "type": "boolean" },
+        "persist": { "type": "boolean" },
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": { "type": "string" },
+              "model": { "type": "string" },
+              "name": { "type": "string" },
+              "version": { "type": "string" }
+            }
+          }
+        },
+        "settings": { "type": "array", "items": { "type": "object" } },
+        "supports_model_listing": { "type": "boolean" }
+      }
+    }
+  }
+}
